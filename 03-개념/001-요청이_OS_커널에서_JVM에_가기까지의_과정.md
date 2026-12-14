@@ -58,7 +58,7 @@ epoll_wait 에서 기다리던 Poller 스레드는 준비 목록에 소켓이 �
 워커가 write()로 응답을 커널의 송신 버퍼에 넘기면, 커널은 이를 앱으로 전송한다. 워커 스레드는 풀로 돌아가 다음 요청을 기다린다. 소켓은 바로 닫지 않고 Poller에게 돌아가는데, keep-alive 연결은 같은 연결로 다음 요청을 다시 보낼 수 있기 때문이다.  
 
 
-## 근거
+## 참조
 
 - 1~2단계: [listen(2)](https://man7.org/linux/man-pages/man2/listen.2.html) — backlog, SYN 대기 상한(tcp_max_syn_backlog), somaxconn
 - 1~2단계: Linux 커널 `include/net/request_sock.h` — `qlen` 카운터, `rskq_accept_head/tail` 리스트
